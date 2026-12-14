@@ -81,6 +81,4 @@ class GameSettings:
         )
 
 
-def settings_to_rules(settings: GameSettings) -> RuleSet:
-    """Alias de compatibilité pour les anciens appels."""
-    return settings.to_rules()
+

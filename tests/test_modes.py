@@ -112,12 +112,8 @@ def test_match_auto_plays_without_human() -> None:
     controller = MatchController(GRAPH, settings, mode=Mode.AUTO)
     try:
         moves = []
-<<<<<<< HEAD
-        for _ in range(1400):
-=======
         deadline = time.time() + 30.0
         while not controller.is_over and time.time() < deadline:
->>>>>>> fd7ddff1b0554f1a74c80ccdea163543e6f28a6c
             controller.update(1 / 60)
             move = controller.take_animation()
             if move is not None:

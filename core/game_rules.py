@@ -143,6 +143,4 @@ def outcome_after_move(
     return GameStatus.ONGOING
 
 
-def effective_moves(moves: Iterable[Move]) -> list[Move]:
-    """Filtre de sécurité : ne conserve que des coups non triviaux (src != dst)."""
-    return [move for move in moves if move.src != move.dst]
+

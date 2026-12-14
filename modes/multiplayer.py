@@ -6,7 +6,7 @@ import logging
 from typing import Any
 
 from config import GameSettings
-from core.constants import CENTER, GameStatus, Team
+from core.constants import GameStatus, Team
 from core.game_manager import GameConfig, GameManager
 from core.game_rules import GameOverError, legal_moves
 from core.game_state import GameState, Move
@@ -38,8 +38,8 @@ class NetworkController:
         if role is None:
             raise ValueError("aucun camp confirmé par le serveur")
         self.human_team: Team = role
-        self.rules: RuleSet = settings_to_rules(settings)
-        self.config: GameConfig = GameConfig(rules=self.rules)
+        self.rules = settings.to_rules()
+        self.config = settings.to_game_config()
         seed = int(start_payload.get("seed", 0))
         self.manager = GameManager(
             graph,
@@ -349,7 +349,3 @@ class NetworkController:
                     return f"{name} · {str(role).upper()}"
                 return str(name)
         return "en attente…"
-
-
-def settings_to_rules(settings: GameSettings) -> RuleSet:
-    return settings.to_rules()

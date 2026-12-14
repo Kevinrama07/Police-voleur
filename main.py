@@ -1,5 +1,3 @@
-"""Point d'entrée de l'application POLICE – VOLEUR."""
-
 from __future__ import annotations
 
 import argparse
@@ -12,7 +10,6 @@ from interface.app import App, Scene, run_app
 from match import Mode
 
 NETWORK_MODE = "multijoueur"
-
 
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="POLICE – VOLEUR")
